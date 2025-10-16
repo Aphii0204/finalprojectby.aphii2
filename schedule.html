@@ -1,0 +1,302 @@
+<!doctype html> 
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <title>กำหนดการ | การอบรมเชิงปฏิบัติการ เรื่อง Generative AI for Educator (15 ต.ค. 2568)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- ตกแต่งต่อเนื่องจากหน้าหลัก: ธีมเทา-เหลือง + โลโก้ + ไอคอน + ตารางอ่านง่าย -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#374151;          /* เทาหัวเรื่อง */
+      --text:#1f2937;         /* เนื้อความ */
+      --muted:#6b7280;        /* ข้อความรอง */
+      --gold-50:#fff8d6;
+      --gold-100:#ffefad;
+      --gold-200:#ffe37d;
+      --gold-300:#ffd84f;
+      --brand:#f2c94c;        /* เหลืองหลัก */
+      --nav:#2f3136;          /* เทาส่วนหัว */
+      --line:#e5e7eb;
+      --panel:#ffffff;
+      --radius:16px;
+      --shadow:0 10px 28px rgba(0,0,0,.10);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:"Sarabun",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Thai",sans-serif;
+      color:var(--text); line-height:1.75;
+      /* พื้นหลังเหลืองมีมิติ (ต่อเนื่องจากหน้า index) */
+      background:
+        radial-gradient(1200px 600px at 20% -200px, rgba(255,255,255,.7), transparent 55%),
+        radial-gradient(900px 500px at 80% -120px, rgba(255,255,255,.6), transparent 50%),
+        linear-gradient(180deg, var(--gold-100), var(--gold-200));
+      min-height:100vh; overflow-x:hidden; position:relative;
+    }
+    /* ลายน้ำโลโก้ซีดด้านล่าง */
+    body::after{
+      content:""; position:fixed; left:50%; bottom:-140px; transform:translateX(-50%);
+      width:min(620px,80vw); height:min(620px,80vw); z-index:0; opacity:.07; filter:grayscale(100%);
+      background:url('cru-logo.png') no-repeat center/contain; pointer-events:none;
+    }
+    .container{width:min(1100px,92%); margin-inline:auto; position:relative; z-index:1}
+
+    /* ===== Header + โลโก้มุมซ้าย (ไม่แก้ HTML) ===== */
+    .site-header{
+      position:sticky; top:0; z-index:20;
+      background:linear-gradient(180deg,var(--nav),#3a3d44);
+      border-bottom:4px solid var(--brand);
+      box-shadow:0 2px 10px rgba(0,0,0,.08);
+    }
+    .site-header .container{padding:12px 0}
+    .brand{
+      position:relative; color:#fff; text-decoration:none; font-weight:800; letter-spacing:.2px;
+      padding:.55rem .9rem .55rem 3.2rem; border-radius:999px;
+      background:rgba(255,255,255,.06); backdrop-filter:saturate(135%) blur(4px);
+    }
+    .brand::before{ /* โลโก้มหาวิทยาลัยใน Header */
+      content:""; position:absolute; left:8px; top:50%; transform:translateY(-50%);
+      width:34px; height:34px; border-radius:50%;
+      background-image:url("Logo-CRU.jpg"); background-size:cover; background-position:center;
+      box-shadow:0 0 0 2px rgba(255,255,255,.32);
+    }
+    nav ul{list-style:none; display:flex; gap:10px; margin:0; padding:0}
+    nav a{
+      color:#e5e7eb; text-decoration:none; font-weight:700;
+      padding:.55rem .85rem; border-radius:10px; display:inline-flex; align-items:center; gap:.5rem;
+      transition:background .2s ease,color .2s ease;
+    }
+    nav a:hover{background:rgba(255,255,255,.10); color:#fff}
+    [aria-current="page"]{background:rgba(255,255,255,.16); color:#fff}
+
+    /* ไอคอนเมนู (เหมือนหน้าหลัก) */
+    nav li:nth-child(1) a::before,
+    nav li:nth-child(2) a::before,
+    nav li:nth-child(3) a::before,
+    nav li:nth-child(4) a::before,
+    nav li:nth-child(5) a::before{
+      content:""; width:16px; height:16px; background:currentColor; display:inline-block;
+      -webkit-mask-repeat:no-repeat; -webkit-mask-position:center; -webkit-mask-size:contain;
+    }
+    nav li:nth-child(1) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="black" d="M12 3 2 12h3v8h6v-5h2v5h6v-8h3z"/></svg>');}
+    nav li:nth-child(2) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2Zm13 6H4v12h16V8Z"/></svg>');}
+    nav li:nth-child(3) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 4h18v2H3V4Zm0 4h18v12H3V8Zm4 3v2h10v-2H7Z"/></svg>');}
+    nav li:nth-child(4) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1a9 9 0 0 0-9 9c0 4.97 4.03 9 9 9 1.61 0 3.12-.42 4.43-1.15l3.86 3.86 1.41-1.41-3.86-3.86A8.96 8.96 0 0 0 21 10a9 9 0 0 0-9-9Zm1 5v4h4v-2h-2V6h-2Z"/></svg>');}
+    nav li:nth-child(5) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 8V7l-3-3H6L3 7v1h18Zm-2 2H5v9h14v-9Z"/></svg>');}
+
+    /* ===== Main ===== */
+    main.container{padding:28px 0 64px}
+    h1{
+      margin:0 0 .35rem 0; line-height:1.25; text-align:center;
+      font-size:clamp(1.7rem,3.2vw,2.5rem);
+      color:var(--ink);             /* หัวข้อเป็นเทา */
+      text-shadow:0 1px 0 rgba(255,255,255,.35);
+      position:relative;
+    }
+    /* ตราโลโก้เล็กเหนือหัวข้อ (สอดคล้องกับหน้าหลัก) */
+    h1::before{
+      content:""; display:block; width:80px; height:80px; margin:0 auto 10px;
+      background:url("Logo-CRU.jpg") no-repeat center/contain;
+      filter:drop-shadow(0 2px 6px rgba(0,0,0,.15));
+      border-radius:50%; box-shadow:0 0 0 2px rgba(255,255,255,.55);
+    }
+
+    /* การ์ดข้อมูลกิจกรรม */
+    .card{
+      background:rgba(255,255,255,.95);
+      backdrop-filter:blur(8px);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:var(--radius);
+      padding:1.25rem 1.25rem; margin-top:1rem; box-shadow:var(--shadow);
+      position:relative;
+    }
+    .card h2{
+      margin:.2rem 0 .8rem 0; font-size:1.25rem; color:var(--ink);
+      padding-left:2rem; position:relative;
+    }
+    /* ไอคอนข้อมูลกิจกรรม */
+    .card h2::before{
+      content:""; position:absolute; left:.2rem; top:.1rem; width:20px; height:20px; background:#111;
+      -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox=\'0 0 24 24\'><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2Zm13 6H4v12h16V8Z"/></svg>') no-repeat center/contain;
+      opacity:.95;
+    }
+
+    /* ===== ตารางกำหนดการ: อ่านง่าย/เป็นทางการ ===== */
+    .table{
+      width:100%; border-collapse:separate; border-spacing:0; margin-top:1.25rem;
+      background:rgba(255,255,255,.96); box-shadow:var(--shadow);
+      border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    }
+    .table caption{
+      caption-side:top; padding:.75rem .5rem; color:var(--muted);
+      background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.7));
+      border-radius:14px 14px 0 0;
+    }
+    .table thead th{
+      background:linear-gradient(180deg,#f3f4f6,#e5e7eb);
+      color:#111; text-align:left; padding:.85rem .9rem; font-weight:800;
+      border-bottom:1px solid var(--line); position:relative;
+    }
+    /* ไอคอนหัวคอลัมน์ เวลา/รายละเอียด/วิทยากร */
+    .table thead th:nth-child(1)::before,
+    .table thead th:nth-child(2)::before,
+    .table thead th:nth-child(3)::before{
+      content:""; width:16px; height:16px; display:inline-block; margin-right:.4rem; vertical-align:-2px;
+      background:#111; -webkit-mask-repeat:no-repeat; -webkit-mask-position:center; -webkit-mask-size:contain;
+    }
+    .table thead th:nth-child(1)::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8v5h5v-2h-3V8h-2Zm-1-7a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z"/></svg>');}
+    .table thead th:nth-child(2)::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 5h16v10H4z"/></svg>');}
+    .table thead th:nth-child(3)::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm-9 9a9 9 0 1 1 18 0H3Z"/></svg>');}
+
+    .table tbody td{
+      padding:.9rem .9rem; border-bottom:1px solid var(--line); vertical-align:top;
+    }
+    .table tbody tr:nth-child(odd){background:linear-gradient(180deg, rgba(0,0,0,.015), rgba(0,0,0,0))}
+    .table tbody tr:last-child td{border-bottom:none}
+    .table td[rowspan]{border-left:1px solid var(--line)}
+    .sr-only{position:absolute!important;clip:rect(1px,1px,1px,1px);padding:0;border:0;height:1px;width:1px;overflow:hidden;}
+
+    /* หมายเหตุ */
+    #note{padding-left:2rem; position:relative}
+    #note::before{
+      content:""; position:absolute; left:.2rem; top:.15rem; width:20px; height:20px; background:#111;
+      -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox=\'0 0 24 24\'><path d="M11 7h2v6h-2zm0 8h2v2h-2z"/></svg>') no-repeat center/contain;
+      opacity:.95;
+    }
+    .card ul{margin:.5rem 0 0 1.2rem}
+    .card li{margin:.25rem 0}
+
+    /* Footer + โลโก้ซีด */
+    footer{
+      margin-top:2rem; padding:18px; text-align:center; color:#374151; font-size:.95rem;
+      background:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.4));
+      border-top:1px solid rgba(0,0,0,.08); box-shadow:0 -4px 14px rgba(0,0,0,.06);
+      position:relative;
+    }
+    footer::before{
+      content:""; position:absolute; right:12px; top:50%; transform:translateY(-50%);
+      width:40px; height:40px; opacity:.12; background:url("Logo-CRU.jpg") no-repeat center/cover;
+      filter:grayscale(100%);
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch}
+      .table thead th, .table tbody td{white-space:nowrap}
+      h1::before{width:68px;height:68px}
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+    <a class="brand" href="index.html">Generative AI for Educator</a>
+    <nav aria-label="เมนูหลัก">
+      <ul>
+        <li><a href="index.html">หน้าหลัก</a></li>
+        <li><a href="schedule.html" aria-current="page">กำหนดการ</a></li>
+        <li><a href="registration.html">ลงทะเบียน</a></li>
+        <li><a href="payment.html">แจ้งชำระเงิน</a></li>
+        <li><a href="contact.html">ติดต่อ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1>กำหนดการอบรม: Generative AI for Educator</h1>
+
+  <section class="card" aria-labelledby="meta">
+    <h2 id="meta">ข้อมูลกิจกรรม</h2>
+    <p>
+      วันพุธที่ <time datetime="2025-10-15">15 ตุลาคม 2568</time><br>
+      สถานที่: ห้องปฏิบัติการคอมพิวเตอร์ อาคาร 29<br>
+      จัดโดย: สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏจันทรเกษม
+    </p>
+  </section>
+
+  <table class="table" aria-describedby="sch-desc">
+    <caption id="sch-desc" style="text-align:left;padding:8px 0;color:#4a5568">
+      ตารางเวลาและรายละเอียดกิจกรรม (อาจมีการเปลี่ยนแปลงตามความเหมาะสม)
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col" style="width:20%">เวลา</th>
+        <th scope="col">รายละเอียดกิจกรรม</th>
+        <th scope="col" style="width:28%">วิทยากร</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><time datetime="2025-10-15T08:30">08.30</time> – <time datetime="2025-10-15T09:00">09.00</time></td>
+        <td>ลงทะเบียน / พิธีเปิด</td>
+        <td>–</td>
+      </tr>
+
+      <tr>
+        <td><time datetime="2025-10-15T09:00">09.00</time> – <time datetime="2025-10-15T10:30">10.30</time></td>
+        <td>พื้นฐานปัญญาประดิษฐ์รังสรรค์ (Generative AI) และกรณีใช้งานในชั้นเรียน/งานวิจัย</td>
+        <td rowspan="3">
+          รศ.ดร.วีระ เหมือนสิน<br>
+          คณะวิศวกรรมศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย
+        </td>
+      </tr>
+
+      <tr>
+        <td><time datetime="2025-10-15T10:30">10.30</time> – <time datetime="2025-10-15T10:45">10.45</time></td>
+        <td>พักรับประทานอาหารว่าง</td>
+        <td class="sr-only">–</td>
+      </tr>
+
+      <tr>
+        <td><time datetime="2025-10-15T10:45">10.45</time> – <time datetime="2025-10-15T12:00">12.00</time></td>
+        <td>ต่อเนื่อง: หลักการ/ตัวอย่าง/แนวปฏิบัติที่แนะนำ</td>
+        <td class="sr-only">–</td>
+      </tr>
+
+      <tr>
+        <td><time datetime="2025-10-15T12:00">12.00</time> – <time datetime="2025-10-15T13:00">13.00</time></td>
+        <td>พักรับประทานอาหารกลางวัน</td>
+        <td>–</td>
+      </tr>
+
+      <tr>
+        <td><time datetime="2025-10-15T13:00">13.00</time> – <time datetime="2025-10-15T14:30">14.30</time></td>
+        <td>การประยุกต์ใช้ AI สำหรับผู้สอน: เวิร์กโฟลว์และเครื่องมือที่ควรรู้</td>
+        <td rowspan="3">
+          รศ.ดร.วีระ เหมือนสิน<br>
+          (ต่อ)
+        </td>
+      </tr>
+
+      <tr>
+        <td><time datetime="2025-10-15T14:30">14.30</time> – <time datetime="2025-10-15T14:45">14.45</time></td>
+        <td>พักรับประทานอาหารว่าง</td>
+        <td class="sr-only">–</td>
+      </tr>
+
+      <tr>
+        <td><time datetime="2025-10-15T14:45">14.45</time> – <time datetime="2025-10-15T16:00">16.00</time></td>
+        <td>สรุป/แลกเปลี่ยน/ถาม–ตอบ และแนวทางนำไปใช้จริง</td>
+        <td class="sr-only">–</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section class="card" aria-labelledby="note">
+    <h2 id="note">หมายเหตุ</h2>
+    <ul>
+      <li>แนะนำให้ผู้เข้าร่วมอบรมนำ <strong>Notebook</strong> มาด้วย</li>
+      <li>กำหนดการอาจมีการเปลี่ยนแปลงตามความเหมาะสม</li>
+    </ul>
+  </section>
+
+  <footer>© 2025 สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏจันทรเกษม</footer>
+</main>
+</body>
+</html>

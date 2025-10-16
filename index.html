@@ -1,0 +1,287 @@
+<!doctype html> 
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <title>การอบรมเชิงปฏิบัติการ เรื่อง Generative AI for Educator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- สไตล์: พื้นหลังเหลือง หัวข้อสีเทา โลโก้บนหัวเรื่อง + ไอคอน -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#374151;          /* สีหัวข้อ (เทา) */
+      --text:#1f2937;         /* สีเนื้อความ */
+      --muted:#6b7280;
+      --gold-50:#fff8d6;
+      --gold-100:#ffefad;
+      --gold-200:#ffe37d;
+      --gold-300:#ffd84f;
+      --brand:#f2c94c;
+      --nav:#2f3136;
+      --line:#e5e7eb;
+      --panel:#ffffff;
+      --radius:16px;
+      --shadow:0 10px 28px rgba(0,0,0,.1);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:"Sarabun",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Thai",sans-serif;
+      color:var(--text); line-height:1.75;
+      /* 🟡 พื้นหลังเหลืองมีมิติ */
+      background:
+        radial-gradient(1200px 600px at 20% -200px, rgba(255,255,255,.7), transparent 55%),
+        radial-gradient(900px 500px at 80% -120px, rgba(255,255,255,.6), transparent 50%),
+        linear-gradient(180deg, var(--gold-100), var(--gold-200));
+      min-height:100vh; overflow-x:hidden; position:relative;
+    }
+    body::before{
+      content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+      background:
+        linear-gradient(120deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,0) 30%),
+        repeating-linear-gradient(135deg, rgba(0,0,0,.03) 0 2px, rgba(0,0,0,0) 2px 6px);
+      mix-blend-mode:soft-light;
+    }
+    /* ลายน้ำโลโก้ซีดใหญ่ด้านล่าง */
+    body::after{
+      content:""; position:fixed; left:50%; bottom:-140px; transform:translateX(-50%);
+      width:min(620px,80vw); height:min(620px,80vw); z-index:0; opacity:.07; filter:grayscale(100%);
+      background:url("Logo-CRU.jpg") no-repeat center/contain;
+      pointer-events:none;
+    }
+
+    .container{width:min(1100px,92%); margin-inline:auto; position:relative; z-index:1}
+
+    /* ===== Header + โลโก้มุมซ้าย (ไม่แก้ HTML) ===== */
+    .site-header{
+      position:sticky; top:0; z-index:20;
+      background:linear-gradient(180deg,var(--nav),#3a3d44);
+      border-bottom:4px solid var(--brand);
+      box-shadow:0 2px 10px rgba(0,0,0,.08);
+    }
+    .site-header .container{padding:12px 0}
+    .brand{
+      position:relative; color:#fff; text-decoration:none; font-weight:800; letter-spacing:.2px;
+      padding:.55rem .9rem .55rem 3.2rem; border-radius:999px;
+      background:rgba(255,255,255,.06); backdrop-filter:saturate(135%) blur(4px);
+    }
+    .brand::before{ /* โลโก้มหาลัยในแถบหัวเว็บ */
+      content:""; position:absolute; left:8px; top:50%; transform:translateY(-50%);
+      width:34px; height:34px; border-radius:50%;
+      background-image:url("Logo-CRU.jpg"); background-size:cover; background-position:center;
+      box-shadow:0 0 0 2px rgba(255,255,255,.32);
+    }
+    nav ul{list-style:none; display:flex; gap:10px; margin:0; padding:0}
+    nav a{
+      color:#e5e7eb; text-decoration:none; font-weight:700;
+      padding:.55rem .85rem; border-radius:10px; display:inline-flex; align-items:center; gap:.5rem;
+      transition:background .2s ease,color .2s ease, transform .04s ease;
+    }
+    nav a:hover{background:rgba(255,255,255,.10); color:#fff}
+    [aria-current="page"]{background:rgba(255,255,255,.16); color:#fff}
+
+    /* ไอคอนเมนู */
+    nav li:nth-child(1) a::before,
+    nav li:nth-child(2) a::before,
+    nav li:nth-child(3) a::before,
+    nav li:nth-child(4) a::before,
+    nav li:nth-child(5) a::before{
+      content:""; width:16px; height:16px; background:currentColor; display:inline-block;
+      -webkit-mask-repeat:no-repeat; -webkit-mask-position:center; -webkit-mask-size:contain;
+    }
+    nav li:nth-child(1) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="black" d="M12 3 2 12h3v8h6v-5h2v5h6v-8h3z"/></svg>');}
+    nav li:nth-child(2) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2Zm13 6H4v12h16V8Z"/></svg>');}
+    nav li:nth-child(3) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 4h18v2H3V4Zm0 4h18v12H3V8Zm4 3v2h10v-2H7Z"/></svg>');}
+    nav li:nth-child(4) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1a9 9 0 0 0-9 9c0 4.97 4.03 9 9 9 1.61 0 3.12-.42 4.43-1.15l3.86 3.86 1.41-1.41-3.86-3.86A8.96 8.96 0 0 0 21 10a9 9 0 0 0-9-9Zm1 5v4h4v-2h-2V6h-2Z"/></svg>');}
+    nav li:nth-child(5) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 8V7l-3-3H6L3 7v1h18Zm-2 2H5v9h14v-9Z"/></svg>');}
+
+    /* ===== Main ===== */
+    main.container{padding:28px 0 64px}
+    h1{
+      margin:0 0 .35rem 0; line-height:1.25; text-align:center;
+      font-size:clamp(1.7rem,3.2vw,2.5rem);
+      color:var(--ink);               /* หัวข้อสีเทา */
+      text-shadow:0 1px 0 rgba(255,255,255,.35);
+      position:relative;
+    }
+    /* โลโก้ตรงกลางเหนือหัวข้อ (ตราราชภัฏแบบเล็ก) */
+    main h1::before{
+      content:"";
+      display:block;
+      width:88px; height:88px;
+      margin:0 auto 10px;
+      background:url("Logo-CRU.jpg") no-repeat center/contain;
+      filter:drop-shadow(0 2px 6px rgba(0,0,0,.15));
+      border-radius:50%;
+      box-shadow:0 0 0 2px rgba(255,255,255,.55);
+    }
+    /* ยกเลิกสีน้ำเงินเดิมของ span ให้เป็นเทาตามหัวข้อ */
+    main h1 span{color:var(--ink) !important}
+
+    /* ป้ายข้อมูลใต้หัวเรื่อง */
+    main.container > p{
+      margin:.4rem auto 1.6rem; text-align:center; color:var(--text);
+      background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.82));
+      border:1px solid rgba(0,0,0,.06); border-radius:999px;
+      padding:.65rem 1.2rem; width:max(60%, 320px);
+      box-shadow:0 8px 20px rgba(0,0,0,.08);
+      position:relative;
+    }
+    main.container > p::before, main.container > p::after{
+      content:""; position:absolute; top:50%; transform:translateY(-50%) skewX(-12deg);
+      width:12px; height:28px; background:var(--gold-300); opacity:.85;
+      box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);
+    }
+    main.container > p::before{left:-8px} 
+    main.container > p::after{right:-8px}
+
+    /* โปสเตอร์เต็มกว้างแบบพอดี */
+    figure{
+      width:100vw; margin:1.2rem 0 2rem calc(50% - 50vw);
+      background:var(--panel);
+      border-top:4px solid var(--brand); border-bottom:4px solid var(--brand);
+      box-shadow:var(--shadow);
+    }
+    figure img{
+      display:block; width:100%; height:auto; max-height:78vh; object-fit:contain;
+      background:linear-gradient(180deg, var(--gold-50), #fff);
+    }
+    figcaption{
+      font-size:.95rem; color:var(--muted); text-align:center;
+      padding:.7rem .9rem; background:rgba(255,255,255,.9); border-top:1px solid var(--line);
+      backdrop-filter:blur(6px);
+    }
+
+    /* การ์ดหัวข้อ + ไอคอนที่เกี่ยวข้อง */
+    .card{
+      background:rgba(255,255,255,.95);
+      backdrop-filter:blur(8px);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:var(--radius);
+      padding:1.25rem 1.25rem; margin-top:1rem;
+      box-shadow:var(--shadow);
+    }
+    .card h2{
+      margin:.2rem 0 .9rem 0; font-size:1.3rem; color:var(--ink);
+      position:relative; padding-left:2rem;
+    }
+    .card h2::before{ /* icon หลอดไฟ/AI */
+      content:""; position:absolute; left:.2rem; top:.06rem; width:20px; height:20px; background:#111;
+      -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.9V18a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-3.1A7 7 0 0 0 12 2Zm-2 18h4v2h-4v-2Z"/></svg>') no-repeat center/contain);
+      opacity:.9;
+    }
+    .card ul{list-style:none; margin:.2rem 0 .9rem 0; padding:0}
+    .card li{
+      position:relative; padding:.5rem .6rem .5rem 2.1rem; border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.6));
+      box-shadow:inset 0 0 0 1px rgba(0,0,0,.04);
+    }
+    .card li + li{margin-top:.4rem}
+    .card li::before{
+      content:""; position:absolute; left:.7rem; top:.85rem; width:16px; height:16px; background:#111;
+      -webkit-mask-repeat:no-repeat; -webkit-mask-position:center; -webkit-mask-size:contain;
+      opacity:.9;
+    }
+    /* ไอคอนเฉพาะข้อ */
+    .card li:nth-child(1)::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 3.87 3.13 7 7 7s7-3.13 7-7a7 7 0 0 0-7-7Zm-2 16h4v2h-4z"/></svg>');}
+    .card li:nth-child(2)::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 5h16v10H4V5Zm2 12h12v2H6v-2Z"/></svg>');}
+    .card li:nth-child(3)::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m7 21 5-5 5 5H7ZM12 3l5 5-5 5-5-5 5-5Z"/></svg>');}
+
+    /* ปุ่ม + ไอคอน */
+    .button{
+      appearance:none; border:none; cursor:pointer; text-decoration:none;
+      color:#111; font-weight:800;
+      background:linear-gradient(180deg, var(--brand), #ffde59);
+      padding:.78rem 1.2rem; border-radius:12px; display:inline-flex; align-items:center; gap:.55rem;
+      box-shadow:0 6px 14px rgba(0,0,0,.18), inset 0 0 0 1px rgba(0,0,0,.06);
+      transition:transform .05s ease, box-shadow .2s ease, filter .2s ease;
+      margin:.25rem .35rem;
+    }
+    .button:hover{filter:saturate(110%); box-shadow:0 8px 18px rgba(0,0,0,.22)}
+    .button:active{transform:translateY(1px)}
+    p[style*="text-align:center"] a.button:first-of-type::before{
+      content:""; width:18px; height:18px; background:#111;
+      -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2Zm13 6H4v12h16V8Z"/></svg>') no-repeat center/contain;
+    }
+    p[style*="text-align:center"] a.button:last-of-type::before{
+      content:""; width:18px; height:18px; background:#111;
+      -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 4h18v2H3V4Zm0 4h18v12H3V8Zm4 3v2h10v-2H7Z"/></svg>') no-repeat center/contain;
+    }
+
+    /* Footer + โลโก้ซีด */
+    footer{
+      margin-top:2rem; padding:18px; text-align:center; color:#374151; font-size:.95rem;
+      background:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.4));
+      border-top:1px solid rgba(0,0,0,.08);
+      box-shadow:0 -4px 14px rgba(0,0,0,.06);
+      position:relative;
+    }
+    footer::before{
+      content:""; position:absolute; right:12px; top:50%; transform:translateY(-50%);
+      width:40px; height:40px; opacity:.12; background:url("Logo-CRU.jpg") no-repeat center/cover;
+      filter:grayscale(100%);
+    }
+
+    /* Responsive */
+    @media (max-width:860px){
+      nav ul{gap:4px; flex-wrap:wrap}
+      nav a{padding:.5rem .7rem}
+      .brand{padding-left:3rem}
+      .brand::before{width:28px;height:28px}
+      main.container > p{width:92%}
+      figure img{max-height:72vh}
+      main h1::before{width:72px;height:72px;margin:0 auto 8px;}
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+    <a class="brand" href="index.html">Generative AI for Educator</a>
+    <nav aria-label="เมนูหลัก">
+      <ul>
+        <li><a href="index.html" aria-current="page">หน้าหลัก</a></li>
+        <li><a href="schedule.html">กำหนดการ</a></li>
+        <li><a href="registration.html">ลงทะเบียน</a></li>
+        <li><a href="payment.html">แจ้งชำระเงิน</a></li>
+        <li><a href="contact.html">ติดต่อ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1>การอบรมเชิงปฏิบัติการ<br>เรื่อง <span style="color:#004aad;">Generative AI for Educator</span></h1>
+  <p>
+    <strong>วันพุธที่ 15 ตุลาคม 2568</strong><br>
+    สถานที่: ห้องปฏิบัติการคอมพิวเตอร์ อาคาร 29<br>
+    จัดโดย: สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏจันทรเกษม
+  </p>
+
+  <figure>
+    <img src="aiempower.jpg" alt="โปสเตอร์การอบรม Generative AI for Educator" width="100%">
+    <figcaption>โปสเตอร์ประชาสัมพันธ์โครงการ Generative AI for Educator</figcaption>
+  </figure>
+
+  <section class="card">
+    <h2>หัวข้อการอบรม</h2>
+    <ul>
+      <li>หลักการพื้นฐานของปัญญาประดิษฐ์รังสรรค์ (Generative AI)</li>
+      <li>การประยุกต์ใช้ AI ในการเรียนการสอนและการวิจัย</li>
+      <li>เครื่องมือและทรัพยากร AI สำหรับผู้สอน</li>
+    </ul>
+    <p><strong>วิทยากร:</strong> รองศาสตราจารย์ ดร. วีระ เหมือนสิน <br>
+    คณะวิศวกรรมศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</p>
+  </section>
+  <p style="text-align:center;margin-top:1.5rem;">
+    <a href="schedule.html" class="button">ดูรายละเอียดกำหนดการ</a>
+    <a href="registration.html" class="button">ลงทะเบียนเข้าร่วมอบรม</a>
+  </p>
+
+  <footer>© 2025 สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏจันทรเกษม</footer>
+</main>
+</body>
+</html>

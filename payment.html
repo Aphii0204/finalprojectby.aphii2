@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <title>แจ้งชำระเงิน</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --nav1:#2f3136; --nav2:#3a3d44; --gold:#f2c94c;
+      --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+      --radius:12px; --shadow:0 10px 28px rgba(0,0,0,.10);
+      --frameW:1040px; --focus:#004aad;
+      --bg1:#ffefad; --bg2:#ffe37d;
+    }
+    *{box-sizing:border-box} html,body{margin:0}
+    body{
+      font-family:"Sarabun",system-ui,"Segoe UI","Noto Sans Thai",sans-serif;
+      color:var(--ink); line-height:1.75;
+      background:
+        radial-gradient(1200px 600px at 20% -200px, rgba(255,255,255,.7), transparent 55%),
+        radial-gradient(900px 500px at 80% -120px, rgba(255,255,255,.6), transparent 50%),
+        linear-gradient(180deg,var(--bg1),var(--bg2));
+      min-height:100vh; overflow-x:hidden; position:relative;
+    }
+    body::after{
+      content:""; position:fixed; left:50%; bottom:-140px; transform:translateX(-50%);
+      width:min(620px,80vw); height:min(620px,80vw); opacity:.07; filter:grayscale(100%);
+      background:url("Logo-CRU.jpg") center/contain no-repeat; pointer-events:none;
+    }
+    .container{width:min(1100px,92%); margin-inline:auto}
+
+    /* Header */
+    .site-header{position:sticky; top:0; z-index:50;
+      background:linear-gradient(180deg,var(--nav1),var(--nav2));
+      border-bottom:4px solid var(--gold);}
+    .site-header .container{padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:16px}
+    .brand{color:#fff; text-decoration:none; font-weight:800; display:inline-flex; align-items:center; gap:12px;
+      padding:8px 16px 8px 12px; border-radius:28px; background:rgba(255,255,255,.10)}
+    .brand::before{content:""; width:36px; height:36px; border-radius:50%;
+      background:url("Logo-CRU.jpg") center/cover no-repeat;
+      box-shadow:0 0 0 3px rgba(255,255,255,.18), inset 0 0 0 2px rgba(0,0,0,.08)}
+    nav ul{list-style:none; display:flex; gap:22px; align-items:center; margin:0; padding:0}
+    nav a{color:#e5e7eb; text-decoration:none; font-weight:800;
+      padding:10px 18px 10px 38px; border-radius:14px; position:relative; display:inline-flex; align-items:center}
+    nav a:hover{color:#fff; background:rgba(255,255,255,.10)}
+    nav a[aria-current="page"]{background:rgba(255,255,255,.22); color:#fff}
+    nav a::before{content:""; position:absolute; left:14px; width:16px; height:16px; background:currentColor;
+      -webkit-mask-repeat:no-repeat; -webkit-mask-position:center; -webkit-mask-size:contain}
+    nav li:nth-child(1) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h6v-5h2v5h6v-8h3z"/></svg>');}
+    nav li:nth-child(2) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2Zm13 6H4v12h16V8Z"/></svg>');}
+    nav li:nth-child(3) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 4h18v2H3V4Zm0 4h18v12H3V8Zm4 3v2h10v-2H7Z"/></svg>');}
+    nav li:nth-child(4) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1a9 9 0 0 0-9 9c0 4.97 4.03 9 9 9 1.61 0 3.12-.42 4.43-1.15l3.86 3.86 1.41-1.41-3.86-3.86A8.96 8.96 0 0 0 21 10a9 9 0 0 0-9-9Z"/></svg>');}
+    nav li:nth-child(5) a::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 8V7l-3-3H6L3 7v1h18Zm-2 2H5v9h14v-9Z"/></svg>');}
+
+    /* Content frames */
+    main.container{padding:28px 0 64px}
+    h1, form, footer{
+      width:min(var(--frameW), 92%); margin:0 auto;
+      border:1px solid rgba(0,0,0,.08); border-radius:var(--radius);
+      box-shadow:var(--shadow); background:#fff;
+    }
+    h1{
+      text-align:center; font-size:clamp(1.6rem,3vw,2.3rem);
+      padding:1.2rem 1rem .9rem; margin-bottom:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.90)); position:relative;
+    }
+    h1::before{
+      content:""; display:block; width:84px; height:84px; margin:0 auto 10px;
+      background:url("Logo-CRU.jpg") center/contain no-repeat; border-radius:50%;
+      filter:drop-shadow(0 2px 6px rgba(0,0,0,.15)); box-shadow:0 0 0 2px rgba(255,255,255,.55);
+    }
+
+    form{padding:18px; background:rgba(255,255,255,.98); backdrop-filter:blur(6px)}
+    form br{display:none}
+    form label{
+      display:grid; grid-template-columns:minmax(200px,260px) 1fr;
+      align-items:center; gap:16px; margin-bottom:12px;
+      font-weight:700; color:#111; position:relative; padding-left:1.8rem;
+    }
+    form label::before{
+      content:""; position:absolute; left:0; width:18px; height:18px; background:#111;
+      -webkit-mask-repeat:no-repeat; -webkit-mask-position:center; -webkit-mask-size:contain;
+    }
+    label:nth-of-type(1)::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 12h18v2H3zM3 6h18v2H3zM3 18h12v2H3z"/></svg>');}
+    label:nth-of-type(2)::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2Zm13 6H4v12h16V8Z"/></svg>');}
+    label:nth-of-type(3)::before{-webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14l4-4h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg>');}
+
+    input[type="number"], input[type="datetime-local"], input[type="file"]{
+      width:100%; font:inherit; border:1px solid var(--line); border-radius:10px;
+      padding:.7rem .85rem; background:#fff; box-shadow:0 1px 0 rgba(0,0,0,.02) inset;
+      transition:border-color .15s, box-shadow .15s, background .15s;
+    }
+    input:focus{outline:none; border-color:var(--focus); box-shadow:0 0 0 3px rgba(0,74,173,.10)}
+    input[type="file"]{padding:.55rem .85rem}
+
+    #btnPay{
+      appearance:none; border:none; cursor:pointer; margin-top:4px;
+      background:linear-gradient(180deg, var(--gold), #ffde59);
+      color:#111; font-weight:800; letter-spacing:.2px;
+      padding:.9rem 1.4rem; border-radius:10px;
+      box-shadow:0 6px 14px rgba(0,0,0,.18), inset 0 0 0 1px rgba(0,0,0,.06);
+      transition:transform .05s, box-shadow .2s, filter .2s;
+      display:inline-flex; align-items:center; gap:.5rem;
+    }
+    #btnPay::before{
+      content:""; width:18px; height:18px; background:#111;
+      -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21c4.97 0 9-4.03 9-9h-2a7 7 0 1 1-7-7V3l4 3-4 3V7a5 5 0 1 0 5 5h2c0 3.87-3.13 7-7 7Z"/></svg>') no-repeat center/contain;
+    }
+    #btnPay:hover{filter:saturate(108%)} #btnPay:active{transform:translateY(1px)} #btnPay:disabled{opacity:.6; cursor:not-allowed}
+
+    /* ===== Footer (เพิ่มแล้ว) ===== */
+    footer{
+      margin-top:16px; padding:18px; text-align:center; color:#374151; font-size:.95rem;
+      background:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.4));
+      position:relative;
+    }
+    footer::before{
+      content:""; position:absolute; right:12px; top:50%; transform:translateY(-50%);
+      width:40px; height:40px; opacity:.12; background:url("Logo-CRU.jpg") no-repeat center/cover; filter:grayscale(100%);
+    }
+
+    @media (max-width:780px){
+      h1, form, footer{width:94%}
+      form label{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <a class="brand" href="index.html">Generative AI for Educator</a>
+      <nav aria-label="เมนูหลัก">
+        <ul>
+          <li><a href="index.html">หน้าหลัก</a></li>
+          <li><a href="schedule.html">กำหนดการ</a></li>
+          <li><a href="registration.html">ลงทะเบียน</a></li>
+          <li><a href="payment.html" aria-current="page">แจ้งชำระเงิน</a></li>
+          <li><a href="contact.html">ติดต่อ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>ฟอร์มแจ้งชำระเงิน</h1>
+
+    <!-- ฟอร์มเดิม -->
+    <form onsubmit="return false;">
+      <label>ยอดเงิน (บาท): 
+        <input type="number" id="amount" required>
+      </label><br><br>
+
+      <label>วัน/เวลาที่โอน: 
+        <input type="datetime-local" id="paidAt" required>
+      </label><br><br>
+
+      <label>แนบสลิป: 
+        <input type="file" id="slip" required>
+      </label><br><br>
+
+      <button type="button" id="btnPay">ยืนยันการแจ้งชำระเงิน</button>
+    </form>
+
+    <!-- ฟุตเตอร์ (เพิ่มแล้ว) -->
+    <footer>© 2025 สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏจันทรเกษม</footer>
+  </main>
+
+  <script>
+    (function(){ var f=document.getElementById('slip'); if(f){f.setAttribute('accept','image/*,application/pdf');} })();
+    const btn = document.getElementById('btnPay');
+    const amount = document.getElementById('amount');
+    btn.addEventListener('click', () => {
+      if (amount.value && Number(amount.value) > 0) {
+        alert('แจ้งชำระเงินสำเร็จ! เจ้าหน้าที่จะตรวจสอบภายใน 24 ชั่วโมง');
+        btn.textContent = 'แจ้งชำระแล้ว';
+        btn.disabled = true;
+      } else {
+        alert('กรุณาระบุยอดเงินที่โอน');
+        amount.focus();
+      }
+    });
+  </script>
+</body>
+</html>

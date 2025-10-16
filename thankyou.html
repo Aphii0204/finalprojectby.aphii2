@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <title>ส่งแบบฟอร์มสำเร็จ | การอบรม Generative AI for Educator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- ธีมเทา-เหลือง + โลโก้ + หน้าแจ้งผลสำเร็จ (ไม่แก้โครงสร้าง HTML เดิม) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#374151; --text:#1f2937; --muted:#6b7280;
+      --gold-100:#ffefad; --gold-200:#ffe37d; --brand:#f2c94c;
+      --nav:#2f3136; --line:#e5e7eb; --panel:#ffffff;
+      --radius:10px; --shadow:0 10px 28px rgba(0,0,0,.10);
+      --focus:#004aad; --frameW:1040px;
+      --success:#16a34a;
+    }
+    *{box-sizing:border-box} html,body{margin:0}
+    body{
+      font-family:"Sarabun",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Thai",sans-serif;
+      color:var(--text); line-height:1.75;
+      background:
+        radial-gradient(1200px 600px at 20% -200px, rgba(255,255,255,.7), transparent 55%),
+        radial-gradient(900px 500px at 80% -120px, rgba(255,255,255,.6), transparent 50%),
+        linear-gradient(180deg, var(--gold-100), var(--gold-200));
+      min-height:100vh; overflow-x:hidden; position:relative;
+    }
+    /* ลายน้ำโลโก้ซีดพื้นหลัง */
+    body::after{
+      content:""; position:fixed; left:50%; bottom:-140px; transform:translateX(-50%);
+      width:min(620px,80vw); height:min(620px,80vw); z-index:0; opacity:.07; filter:grayscale(100%);
+      background:url("Logo-CRU.jpg") no-repeat center/contain; pointer-events:none;
+    }
+    .container{width:min(1100px,92%); margin-inline:auto; position:relative; z-index:1}
+
+    /* ===== Header (เหมือนหน้าอื่น) ===== */
+    .site-header{
+      position:sticky; top:0; z-index:20;
+      background:linear-gradient(180deg,var(--nav),#3a3d44);
+      border-bottom:4px solid var(--brand); box-shadow:0 2px 10px rgba(0,0,0,.08);
+    }
+    .site-header .container{padding:12px 0}
+    .brand{
+      position:relative; color:#fff; text-decoration:none; font-weight:800; letter-spacing:.2px;
+      padding:.55rem .9rem .55rem 3.2rem; border-radius:999px;
+      background:rgba(255,255,255,.06); backdrop-filter:saturate(135%) blur(4px);
+    }
+    .brand::before{
+      content:""; position:absolute; left:8px; top:50%; transform:translateY(-50%);
+      width:34px; height:34px; border-radius:50%;
+      background:url('cru-logo.png') center/cover no-repeat;
+      box-shadow:0 0 0 2px rgba(255,255,255,.32);
+    }
+    nav ul{list-style:none; display:flex; gap:10px; margin:0; padding:0}
+    nav a{
+      color:#e5e7eb; text-decoration:none; font-weight:700;
+      padding:.55rem .85rem; border-radius:10px; display:inline-flex; align-items:center; gap:.5rem;
+      transition:background .2s,color .2s;
+    }
+    nav a:hover{background:rgba(255,255,255,.10); color:#fff}
+
+    /* ===== กล่องการ์ด/ปุ่มสากลให้ต่อเนื่องกับหน้าอื่น ===== */
+    main.container{padding:28px 0 64px}
+    .card, .button-wrap, .hero{
+      width:min(var(--frameW), 92%); margin-inline:auto;
+      border:1px solid rgba(0,0,0,.08); border-radius:var(--radius);
+      background:#fff; box-shadow:var(--shadow);
+    }
+    .card{padding:1.25rem}
+
+    .button{
+      display:inline-flex; align-items:center; gap:.5rem;
+      text-decoration:none; font-weight:800; letter-spacing:.2px;
+      background:linear-gradient(180deg, var(--brand), #ffde59);
+      color:#111; padding:.8rem 1.2rem; border-radius:10px;
+      box-shadow:0 6px 14px rgba(0,0,0,.18), inset 0 0 0 1px rgba(0,0,0,.06);
+      transition:transform .05s, box-shadow .2s, filter .2s;
+    }
+    .button:hover{filter:saturate(108%); box-shadow:0 8px 18px rgba(0,0,0,.22)}
+    .button:active{transform:translateY(1px)}
+    .button::before{
+      content:""; width:18px; height:18px; background:#111;
+      -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6H6l6-8 6 8h-4v6z"/></svg>') no-repeat center/contain;
+    }
+
+    /* ===== Hero Success (ตรา + ตรวจสอบสำเร็จ) ===== */
+    .hero{
+      text-align:center; padding:1.2rem 1rem .6rem;
+      background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.90));
+      margin-bottom:12px;
+      position:relative;
+    }
+    .hero .emblem{
+      width:86px; height:86px; margin:0 auto 10px;
+      background:url("Logo-CRU.jpg") no-repeat center/contain;
+      filter:drop-shadow(0 2px 6px rgba(0,0,0,.15));
+      border-radius:50%; box-shadow:0 0 0 2px rgba(255,255,255,.55);
+    }
+    .hero h1{
+      margin:.2rem 0 .2rem; line-height:1.25;
+      font-size:clamp(1.6rem,3vw,2.4rem); color:var(--ink);
+    }
+    .hero .sub{
+      margin:0; color:var(--muted);
+    }
+    .hero .badge{
+      display:inline-flex; align-items:center; gap:.45rem;
+      margin-top:.6rem; padding:.35rem .7rem; border-radius:999px;
+      font-weight:800; color:#0a3; background:linear-gradient(180deg,#bff3c8,#9ee7ad);
+      box-shadow:0 4px 10px rgba(0,0,0,.12), inset 0 0 0 1px rgba(0,0,0,.06);
+    }
+    .hero .badge::before{
+      content:""; width:18px; height:18px; background:#0a3;
+      -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m9 16.2-3.5-3.5 1.4-1.4L9 13.4l8.1-8.1 1.4 1.4z"/></svg>') no-repeat center/contain;
+    }
+
+    /* ===== เนื้อข้อความในการ์ด ===== */
+    .card h1{ margin:.2rem 0 .4rem; font-size:clamp(1.4rem,2.5vw,2rem); color:var(--ink) }
+    .card p{ margin:.45rem 0 }
+    .card p strong{ color:#111 }
+
+    /* ปุ่มรวม */
+    .card p:last-of-type{ margin-top:1rem }
+    .card .button + .button{ margin-left:.5rem }
+
+    /* Footer */
+    footer{
+      width:min(var(--frameW), 92%); margin:20px auto 0;
+      padding:18px; text-align:center; color:#374151; font-size:.95rem;
+      background:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.4));
+      border:1px solid rgba(0,0,0,.08); border-radius:var(--radius); box-shadow:0 -4px 14px rgba(0,0,0,.06);
+      position:relative;
+    }
+    footer::before{
+      content:""; position:absolute; right:12px; top:50%; transform:translateY(-50%);
+      width:40px; height:40px; opacity:.12; background:url("Logo-CRU.jpg") no-repeat center/cover; filter:grayscale(100%);
+    }
+
+    @media (max-width:780px){
+      .card, .button-wrap, .hero, footer{ width:94% }
+      .card .button{ display:inline-flex; margin:.35rem .25rem 0 }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+    <a class="brand" href="index.html">Generative AI for Educator</a>
+    <nav aria-label="เมนูหลัก">
+      <ul>
+        <li><a href="index.html">หน้าหลัก</a></li>
+        <li><a href="schedule.html">กำหนดการ</a></li>
+        <li><a href="registration.html">ลงทะเบียน</a></li>
+        <li><a href="payment.html">แจ้งชำระเงิน</a></li>
+        <li><a href="contact.html">ติดต่อ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Hero Success (คงโครงสร้างเดิมโดยใช้ .card เดิม + ตกแต่งเพิ่ม) -->
+  <section class="hero">
+    <div class="emblem" aria-hidden="true"></div>
+    <h1>ส่งแบบฟอร์มสำเร็จ</h1>
+    <p class="sub">ขอบคุณสำหรับการลงทะเบียนเข้าร่วมอบรม</p>
+    <div class="badge" role="status" aria-live="polite">ลงทะเบียนเรียบร้อย</div>
+  </section>
+
+  <section class="card" style="text-align:center;">
+    <p>
+      <strong>Generative AI for Educator</strong><br>
+      วันที่ 15 ตุลาคม 2568<br>
+      สำนักวิทยบริการและเทคโนโลยีสารสนเทศ<br>
+      มหาวิทยาลัยราชภัฏจันทรเกษม
+    </p>
+
+    <p>ทีมงานจะตรวจสอบข้อมูลและติดต่อกลับหากมีการเปลี่ยนแปลงรายละเอียดกำหนดการ</p>
+
+    <p>
+      <a href="index.html" class="button">กลับหน้าหลัก</a>
+      <a href="schedule.html" class="button">ดูรายละเอียดกำหนดการ</a>
+      <a href="payment.html" class="button">แจ้งชำระเงิน</a>
+    </p>
+  </section>
+
+  <footer>
+    © 2025 สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏจันทรเกษม
+  </footer>
+</main>
+</body>
+</html>
